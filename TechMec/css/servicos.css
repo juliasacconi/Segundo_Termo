@@ -1,0 +1,149 @@
+.catalog-section {
+  background-color: var(--bg-beige);
+  padding: 80px 0 88px;
+}
+
+.catalog-title {
+  font-size: clamp(1.95rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.catalog-subtitle {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  margin-bottom: 40px;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.catalog-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 26px;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.icon-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background-color: #EEF3FD;
+  color: var(--blue-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-num {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #9CA3AF;
+}
+
+.catalog-card h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.catalog-card > p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.bullet-specs {
+  list-style: none;
+  border-top: 1px solid var(--border-light);
+  margin-top: 18px;
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.bullet-specs li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bullet-specs li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--blue-primary);
+  flex-shrink: 0;
+}
+
+/* Seção Lavanda */
+.lavender-help {
+  background-color: var(--bg-lavender);
+  padding: 80px 0;
+}
+
+.split-info-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.25fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.split-info-grid h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.split-info-grid > div > p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.info-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.info-row {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border-lavender);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.info-row h4 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.info-row p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 920px) {
+  .catalog-grid,
+  .split-info-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendamento | TechMec — Oficina mecânica</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/agendamento.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+            <path d="M5.5 13L9.5 3M9.5 13L13.5 3" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        TechMec
+      </a>
+
+      <button class="menu-btn" id="menuBtn">Menu</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Início</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="como-funciona.html">Como funciona</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="sub-hero">
+      <div class="container">
+        <span class="kicker kicker-light">04 / TECHMEC</span>
+        <h1>Agendamento</h1>
+        <p>Diga do que seu carro precisa para solicitar um horário na oficina.</p>
+      </div>
+    </section>
+
+    <section class="booking-page-section">
+      <div class="container booking-page-grid">
+        <div>
+          <span class="kicker">ATENDIMENTO TECHMEC</span>
+          <h2>Vamos cuidar do seu carro?</h2>
+          <p class="booking-desc">Preencha seus dados e o serviço desejado. Nossa equipe entra em contato para confirmar o melhor horário.</p>
+
+          <div class="info-box-list">
+            <div class="info-box-item">
+              <h4>Horário de atendimento</h4>
+              <p>Segunda a sexta, das 08h às 18h • Sábado, das 08h às 12h</p>
+            </div>
+            <div class="info-box-item">
+              <h4>Aprovação transparente</h4>
+              <p>Nenhum reparo é executado antes da sua aprovação do orçamento.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-card">
+          <h3>Solicite um horário</h3>
+          <form id="formAgendamento" action="backend/agendar.php" method="POST">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+              </div>
+              <div class="form-group">
+                <label for="telefone">Telefone</label>
+                <input type="tel" id="telefone" name="telefone" placeholder="(00) + número" required>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="veiculo">Modelo e ano do carro</label>
+                <input type="text" id="veiculo" name="veiculo" placeholder="Ex: Civic 2020">
+              </div>
+              <div class="form-group">
+                <label for="data_preferida">Data preferencial</label>
+                <input type="date" id="data_preferida" name="data_preferida">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="servico">Serviço</label>
+              <select id="servico" name="servico" required>
+                <option value="">Selecione um serviço</option>
+                <option value="Diagnóstico eletrônico">Diagnóstico eletrônico</option>
+                <option value="Troca de óleo e filtros">Troca de óleo e filtros</option>
+                <option value="Freios e suspensão">Freios e suspensão</option>
+                <option value="Revisão preventiva">Revisão preventiva</option>
+                <option value="Elétrica automotiva">Elétrica automotiva</option>
+                <option value="Ar-condicionado">Ar-condicionado</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="observacoes">O que você percebeu no carro? (opcional)</label>
+              <textarea id="observacoes" name="observacoes" rows="3" placeholder="Ex: luz da injeção acesa, ruído ao frear..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Solicitar agendamento ↗</button>
+            <p id="formFeedback" class="form-feedback"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="brand">
+            <span class="brand-icon">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                <path d="M5.5 13L9.5 3M9.5 13L13.5 3" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            TechMec
+          </a>
+          <p>Oficina mecânica e centro automotivo</p>
+        </div>
+
+        <nav class="footer-nav">
+          <a href="index.html">Início</a>
+          <a href="servicos.html">Serviços</a>
+          <a href="sobre.html">Sobre</a>
+          <a href="como-funciona.html">Como funciona</a>
+          <a href="agendamento.html">Agendamento</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">© TechMec. Todos os direitos reservados.</div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
