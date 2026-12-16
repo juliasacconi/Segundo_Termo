@@ -7,41 +7,29 @@
 
 const fs = require('fs');
 
-try {
-  const dadosBrutos = fs.readFileSync('produtos.json', 'utf-8');
-  const produtos = JSON.parse(dadosBrutos);
+const dados = fs.readFileSync('produtos.json', 'utf-8');
+const produtos = JSON.parse(dados);
 
-  let totalUnidades = 0;
-  let valorFinanceiroTotal = 0;
+let totalUnidades = 0;
+let valorTotalEstoque = 0;
 
-  console.log('--- LISTA DE PRODUTOS ---');
-  
-  produtos.forEach((produto) => {
-    const subtotal = produto.quantidade * produto.preco;
+console.log('--- RELATÓRIO DE ESTOQUE ---');
+
+produtos.forEach(p => {
+    const subtotal = p.quantidade * p.preco;
+    totalUnidades += p.quantidade;
+    valorTotalEstoque += subtotal;
     
-    totalUnidades += produto.quantidade;
-    valorFinanceiroTotal += subtotal;
+    console.log(`${p.nome}: ${p.quantidade} x R$ ${p.preco.toFixed(2)} = R$ ${subtotal.toFixed(2)}`);
+});
 
-    console.log(
-      `${produto.nome}: ${produto.quantidade} x R$ ${produto.preco.toFixed(2)} = R$ ${subtotal.toFixed(2)}`
-    );
-  });
+console.log('----------------------------');
+console.log(`Total de registros: ${produtos.length}`);
+console.log(`Total: ${totalUnidades} unidades | R$ ${valorTotalEstoque.toFixed(2)}`);
 
-
-  console.log('-------------------------');
-  console.log(`Total de registros: ${produtos.length}`);
-  console.log(`Total: ${totalUnidades} unidades | R$ ${valorFinanceiroTotal.toFixed(2)}`);
-
-  const idBusca = 2; 
-  const produtoEncontrado = produtos.find((p) => p.id == idBusca);
-
-  console.log('\n--- PESQUISA POR ID ---');
-  if (produtoEncontrado) {
-    console.log(`ID ${idBusca} encontrado: ${produtoEncontrado.nome} (R$ ${produtoEncontrado.preco.toFixed(2)})`);
-  } else {
-    console.log(`Produto com ID ${idBusca} não encontrado.`);
-  }
-
-} catch (erro) {
-  console.error('Erro ao ler ou processar o arquivo produtos.json:', erro.message);
+function pesquisarPorId(id) {
+    const encontrado = produtos.find(p => p.id === id);
+    console.log(`\nBusca pelo ID ${id}:`, encontrado || 'Produto não encontrado.');
 }
+
+pesquisarPorId(1);
